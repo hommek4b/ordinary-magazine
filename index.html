@@ -60,8 +60,8 @@ a { color: inherit; text-decoration: none; }
 .P .card p { margin: 4px 0 0; font-family: var(--sans); font-weight: 400; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .P .card a:hover h3 { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 4px; }
 .P .note { margin: 22px 0 0; font-family: var(--sans); font-size: 11px; color: var(--faint); text-align: right; }
-.L .frame { width: 100%; max-width: 1440px; margin-inline: auto; overflow: hidden; }
-.L .stage { width: 1440px; transform-origin: 0 0; padding: 28px 56px 36px; background: var(--bg); }
+.L .frame { width: 100%; overflow: hidden; }
+.L .stage { width: 1440px; transform-origin: 0 0; padding: 28px 32px 36px; background: var(--bg); }
 .L .nav { display: flex; align-items: center; gap: 32px; height: 36px; font-family: var(--sans); font-size: 15px; letter-spacing: 0.04em; }
 .L .burger { width: 28px; height: 18px; display: grid; align-content: space-between; margin-right: 6px; }
 .L .burger i { display: block; height: 2px; background: var(--ink); }
@@ -69,7 +69,7 @@ a { color: inherit; text-decoration: none; }
 .L .nav .iss { font-size: 13px; color: var(--muted); }
 .L .nav .search { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; position: relative; }
 .L .nav .search::after { content: ""; position: absolute; width: 8px; height: 2px; background: var(--ink); right: -7px; bottom: -2px; transform: rotate(45deg); }
-.L .hero { display: grid; grid-template-columns: 500px 360px 1fr; column-gap: 56px; margin-top: 22px; align-items: stretch; }
+.L .hero { display: grid; grid-template-columns: 500px 360px 356px; justify-content: space-between; margin-top: 22px; align-items: stretch; }
 .L .left { display: flex; flex-direction: column; justify-content: space-between; }
 .L .kicker { margin: 0; font-size: 15px; line-height: 1.6; font-weight: 400; }
 .L h1 { margin: 12px 0 0; font-weight: 400; font-size: 96px; line-height: 1.1; letter-spacing: -0.02em; }
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
 .P .pnav, .L .nav { background: #FFFFFF; color: var(--fo); }
 .L { margin-inline: -8px; }
 .P .pnav, .P .pnav:has(.wlink:not([hidden])) { padding: 14px 12px 14px; gap: 2vw; font-size: 2.8vw; }
-.L .nav { height: auto; margin: -28px -56px 0; padding: 20px 56px 20px; }
+.L .nav { height: auto; margin: -28px -32px 0; padding: 20px 32px 20px; }
 .logo { flex: none; display: block; line-height: 0; }
 .logo img { display: block; height: 30px; width: auto; }
 .P .logo img { height: 22px; }
@@ -158,8 +158,8 @@ a { color: inherit; text-decoration: none; }
 .P .read { color: #FFFFFF; }
 /* 아래쪽(LATEST STORIES부터)은 딥 포레스트 바탕 + 흰 글자, 강조는 오렌지·핫핑크 */
 .L .latest, .L .pop, .P .latest, .P .pop { background: var(--fo); color: #FFFFFF; border-top: 0; }
-.L .latest { margin: 26px -56px 0; padding: 36px 56px 28px; }
-.L .pop { margin: 0 -56px -36px; padding: 28px 56px 44px; border-top: 1px solid rgba(255,255,255,0.25); }
+.L .latest { margin: 26px -32px 0; padding: 36px 32px 28px; }
+.L .pop { margin: 0 -32px -36px; padding: 28px 32px 44px; border-top: 1px solid rgba(255,255,255,0.25); }
 .P .latest, .P .pop { margin-inline: -8px; padding-inline: 16px; }
 .P .latest { padding-block: 28px 8px; }
 .P .pop { padding-block: 18px 32px; }
@@ -173,22 +173,14 @@ a { color: inherit; text-decoration: none; }
 .latest .card .tx, .pop .card .tx { border-left-color: rgba(255,255,255,0.3); }
 .pop .cnt { color: var(--orange); }
 .latest .card a:hover h3, .pop .card a:hover h3 { text-decoration-color: var(--pink); }
-@media (min-width: 1456px) {
-  .L .frame { max-width: none; }
-  .L .stage { margin-inline: auto; }
-  .L .latest, .L .pop { position: relative; }
-  .L .latest::before, .L .pop::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--fo); }
-}
-/* 컴퓨터 화면 헤드바 2배 */
-.L .nav { gap: 44px; padding: 32px 56px 32px; margin-top: -28px; font-size: 30px; height: auto; }
-.L .logo img { height: 60px; }
-.L .burger { flex: none; width: 56px; height: 36px; margin-right: 8px; }
-.L .burger i { height: 4px; }
+/* 컴퓨터 화면 헤드바: 원래 크기 */
 .L .nav .iss { display: none; }
-.L .nav .search { flex: none; width: 36px; height: 36px; border-width: 4px; margin-right: 14px; }
-.L .nav .search::after { width: 16px; height: 4px; right: -14px; bottom: -4px; }
-.L .nav-login { font-size: 26px; padding: 10px 28px; border-width: 2px; }
-.L .hero { margin-top: 36px; }
+.L .nav .search { flex: none; }
+.L .hero { margin-top: 22px; }
+.L .menu-btn { width: 28px; height: 18px; }
+.L .menu-btn i { height: 2px; }
+.L .menu-panel { font-size: 15px; min-width: 150px; top: calc(100% + 14px); }
+.L .menu-panel a { padding: 10px 18px; }
 .L .toc .n, .P .toc .n { display: none; }
 .L .nav, .P .pnav { letter-spacing: 0.02em; }
 /* 영역 구분선: 헤드바 아래, 아주 옅게 */
@@ -448,7 +440,7 @@ body { margin: 0; }
     roots.forEach(function (r) {
       var frame = r.root.querySelector(".frame"), stage = r.root.querySelector(".stage");
       if (!frame || !frame.clientWidth) return;
-      var s = Math.min(1, frame.clientWidth / r.w);
+      var s = r.layout === "L" ? frame.clientWidth / r.w : Math.min(1, frame.clientWidth / r.w);
       stage.style.transform = "scale(" + s + ")";
       frame.style.height = Math.ceil(stage.offsetHeight * s) + "px";
     });
