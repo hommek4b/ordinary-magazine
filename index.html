@@ -61,7 +61,7 @@ a { color: inherit; text-decoration: none; }
 .P .card a:hover h3 { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 4px; }
 .P .note { margin: 22px 0 0; font-family: var(--sans); font-size: 11px; color: var(--faint); text-align: right; }
 .L .frame { width: 100%; overflow: hidden; }
-.L .stage { width: 1600px; transform-origin: 0 0; padding: 28px 56px 36px; background: var(--bg); }
+.L .stage { width: 1440px; transform-origin: 0 0; padding: 28px 32px 36px; background: var(--bg); }
 .L .nav { display: flex; align-items: center; gap: 32px; height: 36px; font-family: var(--sans); font-size: 15px; letter-spacing: 0.04em; }
 .L .burger { width: 28px; height: 18px; display: grid; align-content: space-between; margin-right: 6px; }
 .L .burger i { display: block; height: 2px; background: var(--ink); }
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
 .P .pnav, .L .nav { background: #FFFFFF; color: var(--fo); }
 .L { margin-inline: -8px; }
 .P .pnav, .P .pnav:has(.wlink:not([hidden])) { padding: 14px 12px 14px; gap: 2vw; font-size: 2.8vw; }
-.L .nav { height: auto; margin: -28px -56px 0; padding: 20px 56px 20px; }
+.L .nav { height: auto; margin: -28px -32px 0; padding: 20px 32px 20px; }
 .logo { flex: none; display: block; line-height: 0; }
 .logo img { display: block; height: 30px; width: auto; }
 .P .logo img { height: 22px; }
@@ -158,8 +158,8 @@ a { color: inherit; text-decoration: none; }
 .P .read { color: #FFFFFF; }
 /* 아래쪽(LATEST STORIES부터)은 딥 포레스트 바탕 + 흰 글자, 강조는 오렌지·핫핑크 */
 .L .latest, .L .pop, .P .latest, .P .pop { background: var(--fo); color: #FFFFFF; border-top: 0; }
-.L .latest { margin: 26px -56px 0; padding: 36px 56px 28px; }
-.L .pop { margin: 0 -56px -36px; padding: 28px 56px 44px; border-top: 1px solid rgba(255,255,255,0.25); }
+.L .latest { margin: 26px -32px 0; padding: 36px 32px 28px; }
+.L .pop { margin: 0 -32px -36px; padding: 28px 32px 44px; border-top: 1px solid rgba(255,255,255,0.25); }
 .P .latest, .P .pop { margin-inline: -8px; padding-inline: 16px; }
 .P .latest { padding-block: 28px 8px; }
 .P .pop { padding-block: 18px 32px; }
@@ -409,7 +409,7 @@ body { margin: 0; }
 
   var roots = [
     { root: document.querySelector(".P"), layout: "P", w: 672 },
-    { root: document.querySelector(".L"), layout: "L", w: 1600 }
+    { root: document.querySelector(".L"), layout: "L", w: 1440 }
   ];
   if (S.hasSession()) document.querySelectorAll(".wlink").forEach(function (a) { a.hidden = false; });
   var built = false;
